@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 
-const AUTH_API = 'http://localhost:5000/api/auth';
-const TASK_API = 'http://localhost:5000/api/tasks';
-const PROJ_API = 'http://localhost:5000/api/projects';
+const AUTH_API = 'https://task-management-app-m7ac.onrender.com/api/auth';
+const TASK_API = 'https://task-management-app-m7ac.onrender.com/api/tasks';
+const PROJ_API = 'https://task-management-app-m7ac.onrender.com/api/projects';
 const STATUSES = ['To Do', 'In Progress', 'In Review', 'Completed'];
 const PC = { Low: '#64748b', Medium: '#2563eb', High: '#ea580c', Urgent: '#dc2626' };
 const EMPTY = { title: '', description: '', priority: 'Medium', status: 'To Do', dueDate: '', project: '', assignedTo: '' };
