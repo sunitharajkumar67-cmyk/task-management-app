@@ -32,3 +32,6 @@ cd backend
 npm install
 # Create .env with PORT=5000, MONGO_URI, JWT_SECRET
 node server.js
+```
+
+**Live Demo:** [https://task-management-app-l6rz.vercel.app](https://task-management-app-l6rz.vercel.app)
