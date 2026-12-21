@@ -31,5 +31,15 @@ router.put('/profile/:id', async (req, res) => {
   const user = await User.findByIdAndUpdate(req.params.id, { name: req.body.name, profilePic: req.body.profilePic }, { new: true }).select('-password');
   res.json({ id: user._id, name: user.name, email: user.email, role: user.role, profilePic: user.profilePic });
 });
+router.put('/change-password/:id', async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    const user = await User.findById(req.params.id);
+    if (!user || !(await bcrypt.compare(currentPassword, user.password))) return res.status(400).json({ message: 'Current password is incorrect' });
+    user.password = await bcrypt.hash(newPassword, 10);
+    await user.save();
+    res.json({ message: 'Password updated successfully' });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+});
 
 module.exports = router;

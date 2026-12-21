@@ -10,6 +10,7 @@ const taskSchema = new mongoose.Schema({
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   subtasks: [{ title: String, done: { type: Boolean, default: false } }],
   comments: [{ author: String, text: String, createdAt: { type: Date, default: Date.now } }],
+  attachments: [{ name: String, dataUrl: String, createdAt: { type: Date, default: Date.now } }],
   history: [{ action: String, createdAt: { type: Date, default: Date.now } }]
 }, { timestamps: true });
 module.exports = mongoose.model('Task', taskSchema);
