@@ -436,7 +436,7 @@ export default function App() {
                 <div><b>{u.name}</b> <small style={{ color: T.muted }}>({u.email})</small></div>
                 <div style={{ display: 'flex', gap: 6 }}>
                   <select style={inStyle} value={u.role} onChange={e => changeRole(u._id, e.target.value)}><option>Member</option><option>Manager</option><option>Admin</option></select>
-                  {u._id !== user.id && <button style={{ ...btnStyle, background: '#ef4444' }} onClick={() => delUser(u._id)}>Delete</button>}
+                  {u._id !== user.id && <button style={{ ...btnStyle, background: '#7e1d1d' }} onClick={() => delUser(u._id)}>Delete</button>}
                 </div>
               </div>
             ))}
