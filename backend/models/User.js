@@ -4,7 +4,7 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
-  role: { type: String, enum: ['Admin', 'Manager', 'Member'], default: 'Member' },
+  role: { type: String, enum: ['Admin', 'User', 'Manager', 'Member'], default: 'Member' },
   profilePic: { type: String, default: '' }
 }, { timestamps: true });
 
