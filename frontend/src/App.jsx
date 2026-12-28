@@ -1,3 +1,4 @@
+import ProfileCard from './ProfileCard';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -413,12 +414,7 @@ export default function App() {
 
         {view === 'profile' && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
-            <form onSubmit={saveProfile} style={{ ...cardStyle, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <h3 style={{ margin: 0 }}>Update Profile</h3>
-              <input style={inStyle} value={prof.name} onChange={e => setProf({ ...prof, name: e.target.value })} placeholder="Full Name" required />
-              <input style={inStyle} value={prof.profilePic} onChange={e => setProf({ ...prof, profilePic: e.target.value })} placeholder="Profile Picture URL (optional)" />
-              <button style={btnStyle}>Save Profile</button>
-            </form>
+            <ProfileCard user={user} setUser={setUser} notify={notify} cardStyle={cardStyle} inStyle={inStyle} btnStyle={btnStyle} />
             <form onSubmit={changePwd} style={{ ...cardStyle, display: 'flex', flexDirection: 'column', gap: 10 }}>
               <h3 style={{ margin: 0 }}>Change Password</h3>
               <input style={inStyle} type="password" required value={pwd.currentPassword} onChange={e => setPwd({ ...pwd, currentPassword: e.target.value })} placeholder="Current Password" />
