@@ -44,9 +44,9 @@ aside button {
 }
 
 /* Hide duplicate Dark Mode & Logout inside drawer (shown at top-right) */
-aside > div:last-child button,
-aside > button:nth-last-of-type(1),
-aside > button:nth-last-of-type(2) {
+aside > div:last-child button
+
+ {
   display: none !important;
 }
 
