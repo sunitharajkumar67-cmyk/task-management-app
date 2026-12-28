@@ -1,1 +1,24 @@
-* { box-sizing: border-box; } body { margin: 0; background: #f1f5f9; color: #0f172a; font-family: sans-serif; } input, select { background: #fff; color: #0f172a; }
+﻿* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+  background-color: #fdf2f8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg opacity='0.42'%3E%3Cg transform='translate(48,48)'%3E%3Ccircle cx='0' cy='-12' r='8' fill='%23f9a8d4'/%3E%3Ccircle cx='11' cy='-4' r='8' fill='%23fbcfe8'/%3E%3Ccircle cx='7' cy='10' r='8' fill='%23f9a8d4'/%3E%3Ccircle cx='-7' cy='10' r='8' fill='%23fbcfe8'/%3E%3Ccircle cx='-11' cy='-4' r='8' fill='%23f9a8d4'/%3E%3Ccircle cx='0' cy='0' r='5' fill='%23fde68a'/%3E%3C/g%3E%3Cg transform='translate(168,78) scale(0.85)'%3E%3Ccircle cx='0' cy='-12' r='8' fill='%23c4b5fd'/%3E%3Ccircle cx='11' cy='-4' r='8' fill='%23ddd6fe'/%3E%3Ccircle cx='7' cy='10' r='8' fill='%23c4b5fd'/%3E%3Ccircle cx='-7' cy='10' r='8' fill='%23ddd6fe'/%3E%3Ccircle cx='-11' cy='-4' r='8' fill='%23c4b5fd'/%3E%3Ccircle cx='0' cy='0' r='5' fill='%23fef08a'/%3E%3C/g%3E%3Cg transform='translate(110,165) scale(0.9)'%3E%3Ccircle cx='0' cy='-12' r='8' fill='%23fdba74'/%3E%3Ccircle cx='11' cy='-4' r='8' fill='%23fed7aa'/%3E%3Ccircle cx='7' cy='10' r='8' fill='%23fdba74'/%3E%3Ccircle cx='-7' cy='10' r='8' fill='%23fed7aa'/%3E%3Ccircle cx='-11' cy='-4' r='8' fill='%23fdba74'/%3E%3Ccircle cx='0' cy='0' r='5' fill='%23fef9c3'/%3E%3C/g%3E%3Ccircle cx='28' cy='158' r='4' fill='%23a7f3d0'/%3E%3Ccircle cx='192' cy='182' r='5' fill='%23fbcfe8'/%3E%3Ccircle cx='118' cy='32' r='4' fill='%23bbf7d0'/%3E%3Ccircle cx='78' cy='112' r='3.5' fill='%23ddd6fe'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #fce7f3 0%, #ede9fe 38%, #e0f2fe 72%, #ecfdf5 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 220px 220px, cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+input, select, textarea {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+}
+
+main, [style*="background: '#f1f5f9'"], [style*="background:#f1f5f9"] {
+  background: transparent !important;
+}

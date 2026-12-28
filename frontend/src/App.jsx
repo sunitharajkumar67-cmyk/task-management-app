@@ -194,7 +194,7 @@ export default function App() {
   );
 
   return (
-    <div style={{ minHeight: '100vh', background: T.bg, color: T.text, display: 'flex', flexWrap: 'wrap' }}>
+    <div style={{ minHeight: '100vh', background: dark ? T.bg : 'transparent', color: T.text, display: 'flex', flexWrap: 'wrap' }}>
       {toast && <div style={{ position: 'fixed', bottom: 20, right: 20, background: toast.type === 'err' ? '#ef4444' : '#10b981', color: '#fff', padding: '12px 18px', borderRadius: 10, fontWeight: 600, zIndex: 99, boxShadow: '0 8px 24px rgba(0,0,0,0.25)' }}>{toast.text}</div>}
 
       <aside style={{ width: 240, flexGrow: 1, maxWidth: '100%', background: T.card, borderRight: `1px solid ${T.border}`, padding: 20, display: 'flex', flexDirection: 'column', gap: 6 }}>
