@@ -1,4 +1,4 @@
-﻿* { box-sizing: border-box; }
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -21,4 +21,97 @@ input, select, textarea {
 
 main, [style*="background: '#f1f5f9'"], [style*="background:#f1f5f9"] {
   background: transparent !important;
+}
+
+/* Slide-out Menu Drawer (☰) + Top-Right Controls */
+aside {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  height: 100vh !important;
+  z-index: 90 !important;
+  transform: translateX(-105%);
+  transition: transform 0.28s ease !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+}
+
+body.tf-drawer-open aside {
+  transform: translateX(0);
+}
+
+aside button {
+  transition: all 0.18s ease;
+}
+
+/* Hide duplicate Dark Mode & Logout inside drawer (shown at top-right) */
+aside > div:last-child button,
+aside > button:nth-last-of-type(1),
+aside > button:nth-last-of-type(2) {
+  display: none !important;
+}
+
+main {
+  margin-left: 0 !important;
+  width: 100% !important;
+  padding-top: 72px !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+.tf-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(2px);
+  z-index: 80;
+}
+
+.tf-hamburger-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tf-topbar-right {
+  position: fixed;
+  top: 16px;
+  right: 18px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tf-pill-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+.tf-dark-btn {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.tf-logout-btn {
+  background: #e11d48;
+  color: #ffffff;
 }
