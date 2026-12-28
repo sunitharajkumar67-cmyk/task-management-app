@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 const PROJ_API = 'https://task-management-app-m7ac.onrender.com/api/projects';
@@ -31,8 +31,8 @@ export default function ProjectsPanel({ user, cardStyle, inStyle, btnStyle, noti
         name: form.name.trim(),
         description: form.description,
         date: form.date,
-        assignedEmail: chosen?.email || '',
-        assignedTo: chosen?.name || '',
+        assignedEmail: form.assignedEmail === 'ALL' ? 'ALL' : (chosen?.email || ''),
+        assignedTo: form.assignedEmail === 'ALL' ? 'All Members' : (chosen?.name || ''),
         createdBy: user?.name || '',
       });
       setForm({ name: '', description: '', date: '', assignedEmail: '' });
@@ -48,8 +48,8 @@ export default function ProjectsPanel({ user, cardStyle, inStyle, btnStyle, noti
     const chosen = members.find((m) => m.email === email);
     try {
       await axios.patch(`${PROJ_API}/${projectId}`, {
-        assignedEmail: chosen?.email || '',
-        assignedTo: chosen?.name || '',
+        assignedEmail: form.assignedEmail === 'ALL' ? 'ALL' : (chosen?.email || ''),
+        assignedTo: form.assignedEmail === 'ALL' ? 'All Members' : (chosen?.name || ''),
       });
       notify?.('Project assignment updated!');
       load();
@@ -74,6 +74,7 @@ export default function ProjectsPanel({ user, cardStyle, inStyle, btnStyle, noti
     ? projects
     : projects.filter(
         (p) =>
+          p.assignedEmail === 'ALL' ||
           (p.assignedEmail && p.assignedEmail.toLowerCase() === (user?.email || '').toLowerCase()) ||
           (p.assignedTo && p.assignedTo.toLowerCase() === (user?.name || '').toLowerCase())
       );
@@ -86,7 +87,7 @@ export default function ProjectsPanel({ user, cardStyle, inStyle, btnStyle, noti
           <input style={{ ...inStyle, flex: '1 1 180px' }} placeholder="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
           <input style={{ ...inStyle, flex: '0 1 155px' }} type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
           <select style={{ ...inStyle, flex: '0 1 180px' }} value={form.assignedEmail} onChange={(e) => setForm({ ...form, assignedEmail: e.target.value })}>
-            <option value="">Assign to Member</option>
+            <option value="">Assign to Member</option><option value="ALL">All Members (Everyone)</option>
             {members.map((m) => (
               <option key={m._id} value={m.email}>{m.name} ({m.role})</option>
             ))}
@@ -124,7 +125,7 @@ export default function ProjectsPanel({ user, cardStyle, inStyle, btnStyle, noti
                 {isAdmin && (
                   <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                     <select style={inStyle} value={p.assignedEmail || ''} onChange={(e) => handleReassign(p._id, e.target.value)}>
-                      <option value="">Unassigned</option>
+                      <option value="">Unassigned</option><option value="ALL">All Members (Everyone)</option>
                       {members.map((m) => (
                         <option key={m._id} value={m.email}>{m.name}</option>
                       ))}
