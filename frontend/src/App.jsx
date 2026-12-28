@@ -185,6 +185,7 @@ export default function App() {
         <input style={{ ...inStyle, background: '#f8fafc', color: '#0f172a', borderColor: '#cbd5e1' }} type="password" placeholder="Password" required value={auth.password} onChange={e => setAuth({ ...auth, password: e.target.value })} />
         <button style={{ ...btnStyle, padding: 12, fontSize: 15 }} disabled={loading}>{loading ? 'Signing in...' : (isLogin ? 'Sign In to TaskFlow' : 'Create Account')}</button>
         <small style={{ textAlign: 'center', color: '#64748b', marginTop: 4 }}>
+        <GoogleSignInButton notify={notify} />
           {isLogin ? 'New here? ' : 'Already have an account? '}
           <span onClick={() => setIsLogin(!isLogin)} style={{ color: '#4f46e5', cursor: 'pointer', fontWeight: 700 }}>{isLogin ? 'Create account' : 'Sign in'}</span>
         </small>
