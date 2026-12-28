@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -49,7 +49,7 @@ router.post('/register', async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
-        avatar: user.avatar || '',
+        avatar: user.avatar || '', phone: user.phone || '', address: user.address || '', department: user.department || '', bio: user.bio || '',
       },
     });
   } catch (err) {
@@ -86,7 +86,7 @@ router.post('/login', async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
-        avatar: user.avatar || '',
+        avatar: user.avatar || '', phone: user.phone || '', address: user.address || '', department: user.department || '', bio: user.bio || '',
       },
     });
   } catch (err) {
@@ -145,10 +145,10 @@ router.patch('/users/:id/role', async (req, res) => {
 // Update profile
 router.put('/profile/:id', async (req, res) => {
   try {
-    const { name, avatar } = req.body;
+    const { name, avatar, phone, address, department, bio } = req.body;
     const updated = await User.findByIdAndUpdate(
       req.params.id,
-      { name, avatar },
+      { name, avatar, phone, address, department, bio },
       { new: true }
     ).select('-password');
     res.json(updated);
