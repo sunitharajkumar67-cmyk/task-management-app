@@ -42,7 +42,7 @@ export default function App() {
   const [openId, setOpenId] = useState(null);
   const [subText, setSubText] = useState('');
   const [cmtText, setCmtText] = useState('');
-  const [projForm, setProjForm] = useState({ name: '', description: '' });
+  const [projForm, setProjForm] = useState({ name: '', description: '', date: '' });
   const [prof, setProf] = useState({ name: user?.name || '', profilePic: user?.profilePic || '' });
   const [pwd, setPwd] = useState({ currentPassword: '', newPassword: '' });
   const [showNotif, setShowNotif] = useState(false);
@@ -114,7 +114,7 @@ export default function App() {
   };
 
   const delFile = async (id, attId) => { await axios.delete(`${TASK_API}/${id}/attachments/${attId}`); notify('Attachment removed'); loadAll(); };
-  const addProj = async (e) => { e.preventDefault(); await axios.post(PROJ_API, { ...projForm, createdBy: user.name }); setProjForm({ name: '', description: '' }); notify('Project created!'); loadAll(); };
+  const addProj = async (e) => { e.preventDefault(); await axios.post(PROJ_API, { ...projForm, createdBy: user.name }); setProjForm({ name: '', description: '', date: '' }); notify('Project created!'); loadAll(); };
   const delProj = async (id) => { if (confirm('Delete project?')) { await axios.delete(`${PROJ_API}/${id}`); notify('Project deleted'); loadAll(); } };
   const changeRole = async (id, role) => { await axios.patch(`${AUTH_API}/users/${id}/role`, { role }); notify('Role updated'); loadAll(); };
   const delUser = async (id) => { if (confirm('Delete user?')) { await axios.delete(`${AUTH_API}/users/${id}`); notify('User removed'); loadAll(); } };
@@ -332,11 +332,11 @@ export default function App() {
             <form onSubmit={addProj} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
               <input style={{ ...inStyle, flex: 1 }} required placeholder="Project Name *" value={projForm.name} onChange={e => setProjForm({ ...projForm, name: e.target.value })} />
               <input style={{ ...inStyle, flex: 2 }} placeholder="Description" value={projForm.description} onChange={e => setProjForm({ ...projForm, description: e.target.value })} />
-              <button style={btnStyle}>+ Create Project</button>
+              <input style={inStyle} type="date" value={projForm.date || ''} onChange={e => setProjForm({ ...projForm, date: e.target.value })} /><button style={btnStyle}>+ Create Project</button>
             </form>
             {projects.map(p => (
               <div key={p._id} style={{ padding: 14, background: T.soft, border: `1px solid ${T.border}`, borderRadius: 12, marginBottom: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div><b>{p.name}</b> <small style={{ color: T.muted }}>({tasks.filter(t => t.project === p.name).length} tasks)</small><div style={{ fontSize: 13, color: T.muted }}>{p.description}</div></div>
+                <div><b>{p.name}</b> <small style={{ color: T.muted }}>({tasks.filter(t => t.project === p.name).length} tasks)</small><div style={{ fontSize: 13, color: T.muted }}>{p.description}{p.date && <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>Date: {p.date}</div>}</div></div>
                 <button style={{ ...btnStyle, background: '#ef4444' }} onClick={() => delProj(p._id)}>Delete</button>
               </div>
             ))}
@@ -430,12 +430,12 @@ export default function App() {
 
         {view === 'admin' && user.role === 'Admin' && (
           <div style={cardStyle}>
-            <h3 style={{ marginTop: 0 }}>Admin Panel ({users.length} Users • {projects.length} Projects • {tasks.length} Tasks)</h3>
+            <h3 style={{ marginTop: 0 }}>Admin Panel</h3><div style={{ display: 'flex', gap: 12, marginBottom: 14, flexWrap: 'wrap' }}><div style={{ flex: 1, minWidth: 120, padding: 12, borderRadius: 12, background: '#eef2ff' }}><div style={{ fontSize: 12, color: '#475569' }}>Total Members</div><div style={{ fontSize: 22, fontWeight: 700, color: '#4f46e5' }}>{users.length}</div></div><div style={{ flex: 1, minWidth: 120, padding: 12, borderRadius: 12, background: '#fef3c7' }}><div style={{ fontSize: 12, color: '#475569' }}>Admin</div><div style={{ fontSize: 22, fontWeight: 700, color: '#d97706' }}>{users.filter(u => u.role === 'Admin').length}</div></div><div style={{ flex: 1, minWidth: 120, padding: 12, borderRadius: 12, background: '#dcfce7' }}><div style={{ fontSize: 12, color: '#475569' }}>Users</div><div style={{ fontSize: 22, fontWeight: 700, color: '#16a34a' }}>{users.filter(u => u.role !== 'Admin').length}</div></div></div>
             {users.map(u => (
               <div key={u._id} style={{ padding: 12, background: T.soft, border: `1px solid ${T.border}`, borderRadius: 10, marginBottom: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                 <div><b>{u.name}</b> <small style={{ color: T.muted }}>({u.email})</small></div>
                 <div style={{ display: 'flex', gap: 6 }}>
-                  <select style={inStyle} value={u.role} onChange={e => changeRole(u._id, e.target.value)}><option>Member</option><option>Manager</option><option>Admin</option></select>
+                  {u.role === 'Admin' ? <span style={{ padding: '4px 10px', borderRadius: 99, background: '#fef3c7', color: '#b45309', fontWeight: 600, fontSize: 12 }}>Admin (Only 1)</span> : <span style={{ padding: '4px 10px', borderRadius: 99, background: '#dcfce7', color: '#15803d', fontWeight: 600, fontSize: 12 }}>User</span>}
                   {u._id !== user.id && <button style={{ ...btnStyle, background: '#7e1d1d' }} onClick={() => delUser(u._id)}>Delete</button>}
                 </div>
               </div>
