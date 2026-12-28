@@ -191,4 +191,53 @@ router.delete('/users/:id', async (req, res) => {
   }
 });
 
+
+// Google Sign-In / Auto-Register (respects Single Admin rule)
+const { OAuth2Client } = require('google-auth-library');
+const googleClient = new OAuth2Client('831905114990-hnrast7vhti0rhb8rvegqrgvopch816g.apps.googleusercontent.com');
+
+router.post('/google', async (req, res) => {
+  try {
+    const { credential } = req.body;
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: '831905114990-hnrast7vhti0rhb8rvegqrgvopch816g.apps.googleusercontent.com',
+    });
+    const { email, name, picture } = ticket.getPayload();
+    let user = await User.findOne({ email });
+    if (!user) {
+      const randomPass = await bcrypt.hash(email + Date.now().toString(), 10);
+      user = new User({
+        name: name || email.split('@')[0],
+        email,
+        password: randomPass,
+        role: 'User',
+        avatar: picture || '',
+      });
+      await user.save();
+    }
+    const token = jwt.sign(
+      { id: user._id, role: user.role },
+      process.env.JWT_SECRET || 'secret',
+      { expiresIn: '7d' }
+    );
+    res.json({
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        avatar: user.avatar || '',
+        phone: user.phone || '',
+        address: user.address || '',
+        department: user.department || '',
+        bio: user.bio || '',
+      },
+    });
+  } catch (err) {
+    res.status(401).json({ message: 'Google sign-in failed: ' + err.message });
+  }
+});
+
 module.exports = router;
