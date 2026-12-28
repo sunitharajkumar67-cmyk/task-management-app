@@ -1,3 +1,4 @@
+import ProjectsPanel from './ProjectsPanel';
 import GoogleSignInButton from './GoogleSignInButton';
 import ProfileCard from './ProfileCard';
 import { useEffect, useState } from 'react';
@@ -330,22 +331,7 @@ export default function App() {
           </div>
         </>}
 
-        {view === 'projects' && (
-          <div style={cardStyle}>
-            <form onSubmit={addProj} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
-              <input style={{ ...inStyle, flex: 1 }} required placeholder="Project Name *" value={projForm.name} onChange={e => setProjForm({ ...projForm, name: e.target.value })} />
-              <input style={{ ...inStyle, flex: 2 }} placeholder="Description" value={projForm.description} onChange={e => setProjForm({ ...projForm, description: e.target.value })} />
-              <input style={inStyle} type="date" value={projForm.date || ''} onChange={e => setProjForm({ ...projForm, date: e.target.value })} /><button style={btnStyle}>+ Create Project</button>
-            </form>
-            {projects.map(p => (
-              <div key={p._id} style={{ padding: 14, background: T.soft, border: `1px solid ${T.border}`, borderRadius: 12, marginBottom: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div><b>{p.name}</b> <small style={{ color: T.muted }}>({tasks.filter(t => t.project === p.name).length} tasks)</small><div style={{ fontSize: 13, color: T.muted }}>{p.description}{p.date && <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>Date: {p.date}</div>}</div></div>
-                <button style={{ ...btnStyle, background: '#ef4444' }} onClick={() => delProj(p._id)}>Delete</button>
-              </div>
-            ))}
-          </div>
-        )}
-
+        {view === 'projects' && <ProjectsPanel user={user} cardStyle={cardStyle} inStyle={inStyle} btnStyle={btnStyle} notify={notify} onChanged={loadAll} />}
         {view === 'kanban' && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
             {STATUSES.map(st => (
